@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://5lkmx66hl0cw"]
+
+[ext_resource type="Script" uid="uid://bd1urgeiqf7d0" path="res://scripts/crate.gd" id="1_dwt0d"]
+[ext_resource type="Texture2D" uid="uid://djq6vtff6drl5" path="res://assets/sokoban_tilesheet.png" id="2_dwt0d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dwt0d"]
+size = Vector2(64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kn6iu"]
+atlas = ExtResource("2_dwt0d")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74u5o"]
+atlas = ExtResource("2_dwt0d")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1kl6c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kn6iu")
+}],
+"loop": true,
+"name": &"blue",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_74u5o")
+}],
+"loop": true,
+"name": &"red",
+"speed": 5.0
+}]
+
+[node name="Crate" type="CharacterBody2D" groups=["crates"]]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_dwt0d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_dwt0d")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, 0)
+scale = Vector2(1.05, 1.05)
+sprite_frames = SubResource("SpriteFrames_1kl6c")
+animation = &"red"
